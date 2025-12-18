@@ -1,37 +1,24 @@
 ﻿cmake_minimum_required(VERSION 3.15)
-project(tvector_tmatrix_3 LANGUAGES CXX)
 
+project(cpu_stack_sim LANGUAGES CXX)
+
+# C++ standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# -----------------------
-# Library
-# -----------------------
-
-add_library(my_lib STATIC
-  src/TExpressionSolver.cpp
-  # add ALL .cpp files here
+# Create executable
+add_executable(cpu_stack_sim
+  src/main.cpp
+  src/CPU.cpp
+  src/PushOperation.cpp
+  src/AddOperation.cpp
+  src/SubOperation.cpp
+  src/MulOperation.cpp
+  src/DivOperation.cpp
 )
 
-target_include_directories(my_lib
-  PUBLIC ${CMAKE_SOURCE_DIR}/src
+# Include headers
+target_include_directories(cpu_stack_sim
+  PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
 )
-
-# -----------------------
-# Testing
-# -----------------------
-
-enable_testing()
-
-add_subdirectory(external/googletest)
-
-add_executable(unit_tests
-  tests/test_tarithmetic.cpp
-)
-
-target_link_libraries(unit_tests
-  PRIVATE my_lib
-  PRIVATE gtest_main
-)
-
-add_test(NAME unit_tests COMMAND unit_tests)
